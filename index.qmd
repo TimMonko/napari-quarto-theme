@@ -1,0 +1,90 @@
+---
+title: Sample page
+subtitle: Everything a site using the `napari-html` format gets
+---
+
+This page shows the theme in light and dark. Use the toggle in the navbar;
+the first visit follows your system setting.
+
+## Type
+
+[Kicker label]{.kicker}
+
+### A third-level heading that is long enough to wrap onto a second line
+
+Body text is IBM Plex Sans. Here is a [link to napari.org](https://napari.org),
+some *emphasis*, **strong text**, and `inline code`. [Muted text]{.muted} is for
+dates and captions.
+
+- A bullet
+- Another bullet, with a [link](https://napari.org/stable/community/)
+  - A nested bullet
+
+> A block quote: napari is a fast, interactive, multi-dimensional image viewer
+> for Python.
+
+## Code
+
+```python
+import napari
+
+viewer = napari.Viewer()
+layer = viewer.open_sample("napari", "cells3d")  # a comment
+napari.run()
+```
+
+## Callouts
+
+::: {.callout-note}
+A note callout.
+:::
+
+::: {.callout-warning}
+A warning callout.
+:::
+
+## Table
+
+| Package | What it does | Released |
+|---|---|---|
+| napari | the viewer | 0.6 |
+| npe2 | the plugin engine | 0.7 |
+
+## Cards and badges
+
+::: {.grid}
+::: {.g-col-12 .g-col-md-6}
+::: {.card .p-3}
+[Talk]{.np-badge}
+
+**A card title**
+
+[2026 · SciPy]{.muted}
+:::
+:::
+::: {.g-col-12 .g-col-md-6}
+::: {.card .p-3}
+[Workshop]{.np-badge}
+
+**Another card**
+
+[2025 · I2K]{.muted}
+:::
+:::
+:::
+
+## Palette
+
+The palette lives in `_extensions/napari/_brand.yml`. Python code reads the
+same file, so charts match the page.
+
+```{=html}
+<div class="d-flex flex-wrap gap-2 my-3">
+  <span class="np-badge" style="background:#1b1c21;color:#f0f1f2">ground dark</span>
+  <span class="np-badge" style="background:#f7f7f7;color:#1e1e21">ground light</span>
+  <span class="np-badge" style="background:#80d1ff;color:#1b1c21">link dark</span>
+  <span class="np-badge" style="background:#0074b8;color:#f7f7f7">link light</span>
+  <span class="np-badge" style="background:#ccb98f;color:#1b1c21">accent dark</span>
+  <span class="np-badge" style="background:#564c69;color:#f7f7f7">accent light</span>
+</div>
+```

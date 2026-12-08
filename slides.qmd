@@ -1,0 +1,46 @@
+---
+title: Sample slides
+format:
+  napari-revealjs:
+    footer: "napari-quarto-theme · sample slides"
+    logo: _extensions/napari/logos/gradient-plain-dark.svg
+---
+
+## A slide with bullets
+
+::: {.kicker}
+Kicker
+:::
+
+- The deck opens dark; press **T** for light
+- Headings and body in IBM Plex Sans
+  - Nested points come out muted
+
+## Code
+
+```python
+import napari
+
+viewer = napari.Viewer()
+viewer.open_sample("napari", "cells3d")
+napari.run()
+```
+
+## {.statement}
+
+A statement slide: one sentence, large.
+
+## Two columns
+
+:::: {.columns}
+::: {.column width="50%"}
+[Left]{.kicker}
+
+Text on the left, with a [link](https://napari.org).
+:::
+::: {.column width="50%"}
+::: {.panel}
+A raised panel on the right.
+:::
+:::
+::::

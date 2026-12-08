@@ -1,0 +1,12 @@
+[workspace]
+name = "napari-quarto-theme"
+description = "napari's look for Quarto websites and reveal.js slides"
+channels = ["conda-forge"]
+platforms = ["win-64", "linux-64", "osx-arm64", "osx-64"]
+
+[dependencies]
+quarto = ">=1.8"
+
+[tasks]
+render = { cmd = "quarto render", description = "Render the sample site and slides to _site/" }
+preview = { cmd = "quarto preview", description = "Preview the sample site" }

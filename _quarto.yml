@@ -1,0 +1,35 @@
+# The sample site: what every page and slide in napari-quarto-theme looks like.
+# Rendered by CI on every push and PR; deployed from main to
+# https://timmonko.github.io/napari-quarto-theme/
+project:
+  type: website
+  output-dir: _site
+  render: [index.qmd, slides.qmd]
+  resources: [_extensions/napari/logos/]
+
+website:
+  title: napari-quarto-theme
+  site-url: https://timmonko.github.io/napari-quarto-theme
+  repo-url: https://github.com/TimMonko/napari-quarto-theme
+  navbar:
+    # a napari site adds the napari mark itself; the brand has no logo
+    logo:
+      light: _extensions/napari/logos/gradient-plain-light.svg
+      dark: _extensions/napari/logos/gradient-plain-dark.svg
+    logo-alt: napari logo
+    left:
+      - href: index.qmd
+        text: Sample page
+      - href: slides.qmd
+        text: Sample slides
+    right:
+      - icon: github
+        href: https://github.com/TimMonko/napari-quarto-theme
+        aria-label: GitHub
+  page-footer:
+    left: "napari-quarto-theme"
+    right: "Colours and fonts from `_extensions/napari/_brand.yml`"
+
+format:
+  napari-html:
+    toc: true
