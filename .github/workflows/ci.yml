@@ -1,12 +1,17 @@
 # Render the sample page and slides on every push and PR, so a broken theme
-# change fails here before any release reaches the sites that use it.
-# From main, deploy them to https://timmonko.github.io/napari-quarto-theme/
+# change fails here before it is released.
+# Deploy them to https://timmonko.github.io/napari-quarto-theme/ only when a
+# release is published, so the sample shows what sites actually get.
+# (The github-pages environment must allow tags: Settings -> Environments ->
+# github-pages -> Deployment branches and tags -> add tag rule "v*".)
 name: Sample site
 
 on:
   push:
     branches: [main]
   pull_request:
+  release:
+    types: [published]
   workflow_dispatch:
 
 permissions:
@@ -32,7 +37,8 @@ jobs:
           path: _site
 
   deploy:
-    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    # a release, or a manual run (e.g. to redeploy after fixing Pages settings)
+    if: github.event_name == 'release' || github.event_name == 'workflow_dispatch'
     needs: render
     runs-on: ubuntu-latest
     environment:
