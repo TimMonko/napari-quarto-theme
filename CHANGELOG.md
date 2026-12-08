@@ -7,4 +7,6 @@
   system setting, with a toggle.
 - `napari-revealjs` slide format from napari-talks; it only contacts the live
   demo runner on decks that have a demo slide.
+- Pages and slides carry `<meta name="darkreader-lock">`, so the Dark Reader
+  extension leaves the theme's own light and dark alone.
 - Sample page and slides, rendered by CI and deployed to GitHub Pages.
