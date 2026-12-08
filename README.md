@@ -65,17 +65,11 @@ pixi run preview   # the sample page and slides, live
 pixi run render    # what CI runs
 ```
 
-Work on `main` (or a PR); CI renders the sample on every push as a check.
-Nothing is published until a release: bump `version` in
+Work on `main` (or a PR). CI renders the sample on every push and PR, and
+deploys it from `main`, so the sample site shows the latest theme. Sites
+that use the theme only get a change once it is released: bump `version` in
 `_extensions/napari/_extension.yml` and `CHANGELOG.md`, push, then
 
 ```sh
 gh release create v0.2.0 --generate-notes
 ```
-
-The release deploys the sample site, and each site using the theme picks it
-up on its next build.
-
-One-time setup: Settings → Pages → Source: GitHub Actions, and Settings →
-Environments → github-pages → Deployment branches and tags → add a tag rule
-`v*` (by default only `main` may deploy, so a release would be refused).
